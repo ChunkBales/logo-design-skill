@@ -78,56 +78,54 @@ DOME = f"""
       <path fill="{NAVY}" d="M254,328 h9 v38 h-9 Z M274,328 h9 v38 h-9 Z M295.5,328 h9 v38 h-9 Z M317,328 h9 v38 h-9 Z M337,328 h9 v38 h-9 Z"/>"""
 
 
-def emblem(uid, dome="big", ring=True):
+def emblem(uid, dome="circle", ring=True):
     """Emblem on a 600 x 600 grid, centre (300,300). Returns SVG markup.
-    dome='big'   -> large Capitol dome standing on centre court (badges)
-    dome='circle'-> dome inside the centre circle (standalone icon)"""
-    inner = f"cp-in-{uid}"
-    outer = f"cp-out-{uid}"
-    parts = [f"""<defs>
+    Side view of an enclosed skywalk spanning two towers; its floor is a futsal
+    court seen from slightly above, with a small Capitol dome in the centre circle."""
+    inner, outer, ell = f"cp-in-{uid}", f"cp-out-{uid}", f"cp-ell-{uid}"
+    p = [f"""<defs>
     <clipPath id="{inner}"><circle cx="300" cy="300" r="244"/></clipPath>
     <clipPath id="{outer}"><circle cx="300" cy="300" r="262"/></clipPath>
+    <clipPath id="{ell}"><ellipse cx="300" cy="306" rx="42" ry="27"/></clipPath>
   </defs>"""]
     if ring:
-        parts.append(f'<circle cx="300" cy="300" r="294" fill="{NAVY}"/>')
-    parts.append(f'<circle cx="300" cy="300" r="266" fill="{WHITE}"/>')
-    # red ring: shows above the sky and below the deck, broken by the towers
-    parts.append(f'<circle cx="300" cy="300" r="256" fill="none" stroke="{RED}" stroke-width="12"/>')
-
-    # -- inside the disk: sky, back wall, court, lower navy
-    court = f"""
+        p.append(f'<circle cx="300" cy="300" r="294" fill="{NAVY}"/>')
+    p.append(f'<circle cx="300" cy="300" r="266" fill="{WHITE}"/>')
+    p.append(f'<circle cx="300" cy="300" r="256" fill="none" stroke="{RED}" stroke-width="12"/>')
+    p.append(f"""
     <g clip-path="url(#{inner})">
-      <rect x="0" y="0" width="600" height="600" fill="{SKY}"/>
-      <rect x="150" y="204" width="300" height="200" fill="{NAVY}"/>
-      <rect x="150" y="220" width="300" height="8" fill="{WHITE}"/>
-      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="6" stroke-linejoin="round" d="M196,250 H404 L472,366 H128 Z"/>
-      <path fill="none" stroke="{WHITE}" stroke-width="6" stroke-linejoin="round" d="M184,276 H236 L204,336 H150 M416,276 H364 L396,336 H450"/>
-      <rect x="0" y="400" width="600" height="200" fill="{NAVY}"/>
-    </g>"""
-    parts.append(court)
-
-    # -- towers + deck: allowed to break through the red ring
-    towers = f"""
-    <g clip-path="url(#{outer})">
-      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" stroke-linejoin="round" d="M20,118 L180,200 V412 L20,488 Z"/>
-      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" stroke-linejoin="round" d="M580,118 L420,200 V412 L580,488 Z"/>
-      <path fill="{SKY}" d="M66,176 L154,222 V394 L66,436 Z M534,176 L446,222 V394 L534,436 Z"/>
-      <!-- deck: white rail, navy beam, white rail, flaring out to the ring -->
-      <path fill="{WHITE}" d="M96,362 H504 L600,404 V418 H0 V404 Z"/>
-      <path fill="{NAVY}" d="M110,372 H490 L560,402 H40 Z"/>
-    </g>"""
-    parts.append(towers)
-
-    if dome == "big":
-        parts.append(f'<g id="dome-{uid}" transform="translate(300 372) scale(1.32) translate(-300 -372)">{DOME}\n    </g>')
-    else:
-        parts.append(f"""<ellipse cx="300" cy="294" rx="104" ry="78" fill="{NAVY}" stroke="{WHITE}" stroke-width="9"/>
-    <g clip-path="url(#cp-ell-{uid})">
-      <clipPath id="cp-ell-{uid}"><ellipse cx="300" cy="294" rx="99" ry="73"/></clipPath>
-      <g transform="translate(300 366) scale(0.80) translate(-300 -372)">{DOME}
+      <rect width="600" height="600" fill="{SKY}"/>
+      <!-- street level -->
+      <rect x="0" y="436" width="600" height="164" fill="{NAVY}"/>
+      <rect x="0" y="436" width="600" height="8" fill="{WHITE}"/>
+    </g>
+    <g clip-path="url(#{inner})">
+      <!-- towers (solid, chamfered tops facing the bridge) -->
+      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" stroke-linejoin="round" d="M80,600 V210 H128 L156,182 V600 Z"/>
+      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" stroke-linejoin="round" d="M444,600 V150 L472,122 H524 V600 Z"/>
+      <path fill="{SKY}" d="M100,232 h12 v196 h-12 Z M488,170 h12 v258 h-12 Z"/>
+    </g>
+    <!-- THE SKYWALK -->
+    <g stroke-linejoin="round">
+      <!-- roof slab -->
+      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" d="M136,192 H464 V226 H136 Z"/>
+      <!-- back glass wall with mullions -->
+      <rect x="156" y="226" width="288" height="40" fill="{SKY}"/>
+      <path fill="{NAVY}" d="M156,226 h288 v8 h-288 Z M200,226 h8 v40 h-8 Z M248,226 h8 v40 h-8 Z M296,226 h8 v40 h-8 Z M344,226 h8 v40 h-8 Z M392,226 h8 v40 h-8 Z"/>
+      <!-- court floor (seen from slightly above) -->
+      <path fill="{NAVY}" d="M156,262 H444 V352 H156 Z"/>
+      <path fill="none" stroke="{WHITE}" stroke-width="6" d="M184,270 H416 L436,344 H164 Z M300,270 V344"/>
+      <path fill="none" stroke="{WHITE}" stroke-width="6" d="M180,282 C216,282 222,330 170,332 M420,282 C384,282 378,330 430,332"/>
+      <ellipse cx="300" cy="306" rx="46" ry="31" fill="{NAVY}" stroke="{WHITE}" stroke-width="6"/>
+      <g clip-path="url(#{ell})">
+        <g transform="translate(300 331) scale(0.27) translate(-300 -372)">{DOME}
+        </g>
       </g>
+      <!-- front frame posts + deck beam -->
+      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" d="M136,192 h20 v160 h-20 Z M444,192 h20 v160 h-20 Z"/>
+      <path fill="{NAVY}" stroke="{WHITE}" stroke-width="8" d="M128,352 H472 V382 L452,398 H148 L128,382 Z"/>
     </g>""")
-    return "\n  ".join(parts)
+    return "\n  ".join(p)
 
 
 # ---------------------------------------------------------------- files
@@ -142,7 +140,7 @@ def plate(d, keyline=8, outer=6, fill=NAVY):
             f'<path d="{d}" fill="{fill}"/>')
 
 def icon(_fb, _fx):
-    return svg(600, 600, "Skywalk Futsal Classic 2026 — Icon", emblem("icon", dome="circle"))
+    return svg(600, 600, "Skywalk Futsal Classic 2026 — Icon", emblem("icon"))
 
 def crest_banner(fb, fx):
     """Primary crest: emblem + SKYWALK banner + red 2026 tab."""
@@ -193,8 +191,8 @@ def crest_roundel(fb, fx):
 if __name__ == "__main__":
     fb, fx, out = TTFont(sys.argv[1]), TTFont(sys.argv[2]), sys.argv[3]
     os.makedirs(out, exist_ok=True)
-    for name, fn in [("SFC26_v2_crest_primary_fullcolor.svg", crest_banner),
-                     ("SFC26_v2_roundel_fullcolor.svg", crest_roundel),
-                     ("SFC26_v2_icon_fullcolor.svg", icon)]:
+    for name, fn in [("SFC26_v3_crest_primary_fullcolor.svg", crest_banner),
+                     ("SFC26_v3_roundel_fullcolor.svg", crest_roundel),
+                     ("SFC26_v3_icon_fullcolor.svg", icon)]:
         open(os.path.join(out, name), "w").write(fn(fb, fx))
     print("ok")

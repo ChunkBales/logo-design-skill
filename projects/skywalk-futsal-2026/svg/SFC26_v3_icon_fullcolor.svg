@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t">
+  <title id="t">Skywalk Futsal Classic 2026 — Icon</title>
+  <defs>
+    <clipPath id="cp-in-icon"><circle cx="300" cy="300" r="244"/></clipPath>
+    <clipPath id="cp-out-icon"><circle cx="300" cy="300" r="262"/></clipPath>
+    <clipPath id="cp-ell-icon"><ellipse cx="300" cy="306" rx="42" ry="27"/></clipPath>
+  </defs>
+  <circle cx="300" cy="300" r="294" fill="#132968"/>
+  <circle cx="300" cy="300" r="266" fill="#FFFFFF"/>
+  <circle cx="300" cy="300" r="256" fill="none" stroke="#E3262E" stroke-width="12"/>
+  
+    <g clip-path="url(#cp-in-icon)">
+      <rect width="600" height="600" fill="#6CC4EE"/>
+      <!-- street level -->
+      <rect x="0" y="436" width="600" height="164" fill="#132968"/>
+      <rect x="0" y="436" width="600" height="8" fill="#FFFFFF"/>
+    </g>
+    <g clip-path="url(#cp-in-icon)">
+      <!-- towers (solid, chamfered tops facing the bridge) -->
+      <path fill="#132968" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" d="M80,600 V210 H128 L156,182 V600 Z"/>
+      <path fill="#132968" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" d="M444,600 V150 L472,122 H524 V600 Z"/>
+      <path fill="#6CC4EE" d="M100,232 h12 v196 h-12 Z M488,170 h12 v258 h-12 Z"/>
+    </g>
+    <!-- THE SKYWALK -->
+    <g stroke-linejoin="round">
+      <!-- roof slab -->
+      <path fill="#132968" stroke="#FFFFFF" stroke-width="8" d="M136,192 H464 V226 H136 Z"/>
+      <!-- back glass wall with mullions -->
+      <rect x="156" y="226" width="288" height="40" fill="#6CC4EE"/>
+      <path fill="#132968" d="M156,226 h288 v8 h-288 Z M200,226 h8 v40 h-8 Z M248,226 h8 v40 h-8 Z M296,226 h8 v40 h-8 Z M344,226 h8 v40 h-8 Z M392,226 h8 v40 h-8 Z"/>
+      <!-- court floor (seen from slightly above) -->
+      <path fill="#132968" d="M156,262 H444 V352 H156 Z"/>
+      <path fill="none" stroke="#FFFFFF" stroke-width="6" d="M184,270 H416 L436,344 H164 Z M300,270 V344"/>
+      <path fill="none" stroke="#FFFFFF" stroke-width="6" d="M180,282 C216,282 222,330 170,332 M420,282 C384,282 378,330 430,332"/>
+      <ellipse cx="300" cy="306" rx="46" ry="31" fill="#132968" stroke="#FFFFFF" stroke-width="6"/>
+      <g clip-path="url(#cp-ell-icon)">
+        <g transform="translate(300 331) scale(0.27) translate(-300 -372)">
+      <!-- spire + lantern -->
+      <path fill="#132968" d="M296,224 L300,168 L304,224 Z"/>
+      <path fill="#FFFFFF" stroke="#132968" stroke-width="5" stroke-linejoin="round" d="M282,232 Q300,210 318,232 Z"/>
+      <rect x="286" y="230" width="28" height="28" fill="#FFFFFF" stroke="#132968" stroke-width="5"/>
+      <rect x="296" y="237" width="8" height="15" fill="#132968"/>
+      <!-- dome + ribs -->
+      <path fill="#FFFFFF" stroke="#132968" stroke-width="6" stroke-linejoin="round" d="M240,306 C240,236 360,236 360,306 Z"/>
+      <path fill="none" stroke="#132968" stroke-width="6" stroke-linecap="round" d="M300,256 V304 M272,304 C272,280 282,264 296,258 M328,304 C328,280 318,264 304,258"/>
+      <!-- cornice + drum colonnade -->
+      <rect x="228" y="302" width="144" height="16" rx="3" fill="#FFFFFF" stroke="#132968" stroke-width="5"/>
+      <rect x="240" y="318" width="120" height="54" fill="#FFFFFF" stroke="#132968" stroke-width="5"/>
+      <path fill="#132968" d="M254,328 h9 v38 h-9 Z M274,328 h9 v38 h-9 Z M295.5,328 h9 v38 h-9 Z M317,328 h9 v38 h-9 Z M337,328 h9 v38 h-9 Z"/>
+        </g>
+      </g>
+      <!-- front frame posts + deck beam -->
+      <path fill="#132968" stroke="#FFFFFF" stroke-width="8" d="M136,192 h20 v160 h-20 Z M444,192 h20 v160 h-20 Z"/>
+      <path fill="#132968" stroke="#FFFFFF" stroke-width="8" d="M128,352 H472 V382 L452,398 H148 L128,382 Z"/>
+    </g>
+</svg>
