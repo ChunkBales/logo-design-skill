@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Skywalk Futsal Classic 2026 — The Link icon</title>
+  <g id="symbol">
+    <path fill="#132968" d="M64.0,448.0 V176.0 H132.0 L176.0,132.0 V448.0 Z M336.0,448.0 V108.0 L380.0,64.0 H448.0 V448.0 Z M176.0,216.0 H336.0 V328.0 H176.0 Z"/>
+    <rect x="192.0" y="232.0" width="128.0" height="80.0" fill="#6CC4EE"/>
+    <rect x="248.0" y="232.0" width="16.0" height="80.0" fill="#132968"/>
+    <circle cx="256.0" cy="272.0" r="32.0" fill="#132968"/>
+    <circle cx="256.0" cy="272.0" r="17.0" fill="#6CC4EE"/>
+  </g>
+</svg>
